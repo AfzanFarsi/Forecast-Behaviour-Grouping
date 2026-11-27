@@ -1,0 +1,7 @@
+variable,reference_outliers_iqr,percent,min,max,action
+temperature,643,4.7,-1.85,41.24,kept (real extremes); clipped only in clustering features
+humidity,159,1.16,14.75,99.33,kept (real extremes); clipped only in clustering features
+rainfall,1906,13.92,0.0,335.7,kept (real extremes); clipped only in clustering features
+wind_speed,377,2.75,0.55,10.62,kept (real extremes); clipped only in clustering features
+pressure,1826,13.33,834.52,1018.13,kept (real extremes); clipped only in clustering features
+cloud_cover,0,0.0,0.0,100.0,kept (real extremes); clipped only in clustering features

@@ -1,0 +1,20 @@
+feature,used_for_clustering,reason
+temperature,yes,"Heat level (multi-model mean, °C)"
+temperature_anomaly,yes,Warmer/colder than usual for that place and month
+temperature_range,yes,Daily max minus min (sky and dryness signal)
+humidity,yes,Moisture in the air (%)
+rain_log,yes,log(1 + rain mm); the log reduces the effect of extreme totals
+wind_speed,yes,Mean wind (m/s)
+wind_speed_max,yes,Strongest wind of the day (m/s)
+wind_u,yes,West-to-east wind component
+wind_v,yes,South-to-north wind component
+pressure_anomaly,yes,Pressure relative to normal for that place and month (removes altitude)
+cloud_cover,yes,Cloudiness (%)
+temperature_spread,yes,Model disagreement on temperature
+rain_spread_log,yes,log(1 + model disagreement on rain)
+wind_spread,yes,Model disagreement on wind speed
+season_sin,yes,"Time of year (cyclic, part 1)"
+season_cos,yes,"Time of year (cyclic, part 2)"
+lead_day,no,"Reported per cluster; excluded so that clusters describe weather, not forecast age"
+location / region,no,Reported per cluster; excluded so that clusters are not just a map
+"rain_category, humid_flag, windy_flag",no,Readable indicators; they repeat continuous features

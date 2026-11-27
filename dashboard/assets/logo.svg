@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="44" viewBox="0 0 240 44">
+  <text x="0" y="30" font-size="26">🌦️</text>
+  <g font-family="Source Sans Pro, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#14232E">
+    <text x="42" y="18">Forecast</text>
+    <text x="42" y="37">Behaviour Analytics</text>
+  </g>
+</svg>

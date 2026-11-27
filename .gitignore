@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+logs/*.log
+# Raw API downloads can be regenerated, so they are not uploaded to GitHub
+data/raw/*
+!data/raw/.gitkeep
+.streamlit/secrets.toml
+.env
+# data/processed, models and reports ARE committed: the online dashboard needs them

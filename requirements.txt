@@ -1,0 +1,13 @@
+# Tested on Python 3.11. Use Python 3.11 or 3.12.
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.5.1
+requests==2.32.4
+PyYAML==6.0.2
+matplotlib==3.10.3
+plotly==5.24.1
+streamlit==1.46.1
+python-docx==1.1.2
+python-pptx==1.0.2

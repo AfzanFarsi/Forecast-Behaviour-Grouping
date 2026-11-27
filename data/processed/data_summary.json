@@ -1,0 +1,19 @@
+{
+  "data_source": "open-meteo",
+  "hourly_rows": 3286800,
+  "duplicates_removed": 0,
+  "cases_possible": 41085,
+  "cases_kept": 40590,
+  "cases_dropped_incomplete": 495,
+  "locations": 15,
+  "dates": 902,
+  "first_date": "2024-04-01",
+  "last_date": "2026-09-30",
+  "first_retrieval": "2026-11-26T21:13:22+00:00",
+  "last_retrieval": "2026-11-27T05:06:42+00:00",
+  "models": [
+    "ECMWF",
+    "GFS",
+    "ICON"
+  ]
+}

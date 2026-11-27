@@ -1,0 +1,73 @@
+variable,method,cluster,label,model,weight
+temperature,global,-99,All situations,ECMWF,0.3515616528766069
+temperature,global,-99,All situations,GFS,0.2059443631221617
+temperature,global,-99,All situations,ICON,0.44249398400123147
+temperature,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.3572803209093706
+temperature,adaptive,0,"Warm, Moderate Humidity",GFS,0.08965447477295942
+temperature,adaptive,0,"Warm, Moderate Humidity",ICON,0.55306520431767
+temperature,adaptive,1,"Warm, Rainy",ECMWF,0.2575425872858556
+temperature,adaptive,1,"Warm, Rainy",GFS,0.21090416571455115
+temperature,adaptive,1,"Warm, Rainy",ICON,0.5315532469995933
+temperature,adaptive,2,"Hot, Dry, Windy",ECMWF,0.46258217720718514
+temperature,adaptive,2,"Hot, Dry, Windy",GFS,0.06992191174452694
+temperature,adaptive,2,"Hot, Dry, Windy",ICON,0.467495911048288
+humidity,global,-99,All situations,ECMWF,0.33991164220924036
+humidity,global,-99,All situations,GFS,0.0037228154359148246
+humidity,global,-99,All situations,ICON,0.6563655423548448
+humidity,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.2598131942353438
+humidity,adaptive,0,"Warm, Moderate Humidity",GFS,0.002672321263580968
+humidity,adaptive,0,"Warm, Moderate Humidity",ICON,0.7375144845010753
+humidity,adaptive,1,"Warm, Rainy",ECMWF,0.5870466493520081
+humidity,adaptive,1,"Warm, Rainy",GFS,0.003406778829196481
+humidity,adaptive,1,"Warm, Rainy",ICON,0.4095465718187954
+humidity,adaptive,2,"Hot, Dry, Windy",ECMWF,0.2699661590942979
+humidity,adaptive,2,"Hot, Dry, Windy",GFS,0.005403392149681969
+humidity,adaptive,2,"Hot, Dry, Windy",ICON,0.7246304487560202
+rainfall,global,-99,All situations,ECMWF,0.3485898464815162
+rainfall,global,-99,All situations,GFS,0.3203865467788279
+rainfall,global,-99,All situations,ICON,0.331023606739656
+rainfall,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.3436124025038248
+rainfall,adaptive,0,"Warm, Moderate Humidity",GFS,0.32512766297036466
+rainfall,adaptive,0,"Warm, Moderate Humidity",ICON,0.3312599345258106
+rainfall,adaptive,1,"Warm, Rainy",ECMWF,0.3481825691549456
+rainfall,adaptive,1,"Warm, Rainy",GFS,0.3185835688471447
+rainfall,adaptive,1,"Warm, Rainy",ICON,0.33323386199790966
+rainfall,adaptive,2,"Hot, Dry, Windy",ECMWF,0.3623889252499412
+rainfall,adaptive,2,"Hot, Dry, Windy",GFS,0.3520452026062123
+rainfall,adaptive,2,"Hot, Dry, Windy",ICON,0.28556587214384643
+wind_speed,global,-99,All situations,ECMWF,0.477142917212772
+wind_speed,global,-99,All situations,GFS,0.24798173233289644
+wind_speed,global,-99,All situations,ICON,0.2748753504543314
+wind_speed,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.40666724142916405
+wind_speed,adaptive,0,"Warm, Moderate Humidity",GFS,0.3322428553724047
+wind_speed,adaptive,0,"Warm, Moderate Humidity",ICON,0.2610899031984312
+wind_speed,adaptive,1,"Warm, Rainy",ECMWF,0.4749000165628803
+wind_speed,adaptive,1,"Warm, Rainy",GFS,0.2516393224149819
+wind_speed,adaptive,1,"Warm, Rainy",ICON,0.27346066102213784
+wind_speed,adaptive,2,"Hot, Dry, Windy",ECMWF,0.5218742553874981
+wind_speed,adaptive,2,"Hot, Dry, Windy",GFS,0.20405008787651316
+wind_speed,adaptive,2,"Hot, Dry, Windy",ICON,0.2740756567359888
+pressure,global,-99,All situations,ECMWF,0.5963799009824431
+pressure,global,-99,All situations,GFS,0.007431263250152747
+pressure,global,-99,All situations,ICON,0.3961888357674042
+pressure,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.4716780084211619
+pressure,adaptive,0,"Warm, Moderate Humidity",GFS,0.005297525997575112
+pressure,adaptive,0,"Warm, Moderate Humidity",ICON,0.523024465581263
+pressure,adaptive,1,"Warm, Rainy",ECMWF,0.6774052724008441
+pressure,adaptive,1,"Warm, Rainy",GFS,0.021898853110195272
+pressure,adaptive,1,"Warm, Rainy",ICON,0.30069587448896073
+pressure,adaptive,2,"Hot, Dry, Windy",ECMWF,0.6113636366708363
+pressure,adaptive,2,"Hot, Dry, Windy",GFS,0.003242837952201853
+pressure,adaptive,2,"Hot, Dry, Windy",ICON,0.3853935253769619
+cloud_cover,global,-99,All situations,ECMWF,0.1593704966256622
+cloud_cover,global,-99,All situations,GFS,0.42351529435843904
+cloud_cover,global,-99,All situations,ICON,0.41711420901589874
+cloud_cover,adaptive,0,"Warm, Moderate Humidity",ECMWF,0.2221241861356779
+cloud_cover,adaptive,0,"Warm, Moderate Humidity",GFS,0.3646529259920563
+cloud_cover,adaptive,0,"Warm, Moderate Humidity",ICON,0.4132228878722657
+cloud_cover,adaptive,1,"Warm, Rainy",ECMWF,0.09491819242413786
+cloud_cover,adaptive,1,"Warm, Rainy",GFS,0.4313304809816473
+cloud_cover,adaptive,1,"Warm, Rainy",ICON,0.4737513265942149
+cloud_cover,adaptive,2,"Hot, Dry, Windy",ECMWF,0.18678548824101868
+cloud_cover,adaptive,2,"Hot, Dry, Windy",GFS,0.4628869986756803
+cloud_cover,adaptive,2,"Hot, Dry, Windy",ICON,0.3503275130833011

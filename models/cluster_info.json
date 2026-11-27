@@ -1,0 +1,37 @@
+{
+  "algorithm": "KMeans",
+  "configuration": "KMeans (k=3)",
+  "n_clusters": 3,
+  "silhouette": 0.22968393595732842,
+  "davies_bouldin": 1.5944871253626636,
+  "calinski_harabasz": 4603.25918593501,
+  "stability_ari": 0.9288113061548542,
+  "stability_std": 0.03278647452403313,
+  "stability_pairwise_ari": 0.9014316199956031,
+  "noise_share_train": 0.0,
+  "silhouette_test": 0.2275742954114226,
+  "met_eligibility": true,
+  "met_stability_target": true,
+  "pca_explained_variance": [
+    0.31513092217216443,
+    0.2190675731909679
+  ],
+  "features": [
+    "temperature",
+    "temperature_anomaly",
+    "temperature_range",
+    "humidity",
+    "rain_log",
+    "wind_speed",
+    "wind_speed_max",
+    "wind_u",
+    "wind_v",
+    "pressure_anomaly",
+    "cloud_cover",
+    "temperature_spread",
+    "rain_spread_log",
+    "wind_spread",
+    "season_sin",
+    "season_cos"
+  ]
+}

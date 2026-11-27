@@ -1,0 +1,4 @@
+cluster,label,records,percent,temperature,temperature_anomaly,humidity,rainfall,wind_speed,pressure,pressure_anomaly,cloud_cover,lead_day
+0,"Warm, Moderate Humidity",15318,37.738,22.365,-0.342,55.867,0.237,1.789,967.685,0.569,24.54,1.988
+1,"Warm, Rainy",15222,37.502,27.132,-0.616,80.237,10.512,2.776,979.39,0.269,82.471,2.001
+2,"Hot, Dry, Windy",10050,24.76,31.805,0.224,48.752,0.436,3.477,980.953,0.109,35.594,2.017

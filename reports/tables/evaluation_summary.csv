@@ -1,0 +1,9 @@
+Metric,Result,Interpretation
+Silhouette Score (train),0.230,"Weak structure: weather changes gradually, so clusters overlap strongly."
+Silhouette Score (test),0.228,"Weak structure: weather changes gradually, so clusters overlap strongly."
+Davies-Bouldin Index,1.594,Lower is better (0 is ideal).
+Calinski-Harabasz Index,4603.3,Higher is better; compare only on the same data.
+"Between-cluster skill separation (test, mean over variables)",0.1007,"On unseen test data, relative model skill differs between clusters more than chance for 6 of 6 variables (temperature, relative humidity, rainfall, wind speed, surface pressure, cloud cover)."
+"Between-cluster skill separation (test, largest)",0.1852 (wind_speed),Typical shift in relative model error between clusters; shuffled-label average is 0.0360.
+Clustering stability (mean ARI),0.929 ± 0.033,Highly stable: almost the same groups appear from different samples.
+Adaptive vs global blend (test),"better: 5, no clear difference: 1, worse: 0","Number of variables, judged by a 95% weekly block-bootstrap interval of the MAE difference."

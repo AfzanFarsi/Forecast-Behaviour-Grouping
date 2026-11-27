@@ -1,0 +1,87 @@
+# All project settings live here. Change values here, not inside the code.
+data_source: open-meteo
+
+period:
+  start: "2024-04-01"
+  end: "2026-09-30"
+
+# Chronological split (no shuffling, so the future never trains the past)
+splits:
+  train_end: "2025-03-31"       # clustering and scaler are fitted up to here
+  validation_end: "2025-09-30"  # blend settings are chosen here
+  # everything after validation_end is the untouched test period
+
+timezone: "Asia/Kolkata"
+lead_days: [1, 2, 3]            # forecast issued about 24, 48 and 72 hours earlier
+
+variables:
+  - temperature_2m
+  - relative_humidity_2m
+  - precipitation
+  - wind_speed_10m
+  - wind_direction_10m
+  - surface_pressure
+  - cloud_cover
+
+# key = name shown in results, value = Open-Meteo model id
+models:
+  ECMWF: ecmwf_ifs025
+  GFS: gfs_seamless
+  ICON: icon_seamless
+
+reference_model: era5           # reanalysis reference, NOT independent observations
+
+api:
+  forecast_url: "https://previous-runs-api.open-meteo.com/v1/forecast"
+  reference_url: "https://archive-api.open-meteo.com/v1/archive"
+  chunk_days: 91
+  max_retries: 6
+  timeout_seconds: 90
+  # kept below the published free limits (600/min, 5000/hour, 10000/day)
+  limit_per_minute: 500
+  limit_per_hour: 4500
+  limit_per_day: 9500
+
+locations:
+  - {name: "New Delhi",          region: North,   latitude: 28.61, longitude: 77.21}
+  - {name: "Srinagar",           region: North,   latitude: 34.08, longitude: 74.80}
+  - {name: "Lucknow",            region: North,   latitude: 26.85, longitude: 80.95}
+  - {name: "Chennai",            region: South,   latitude: 13.08, longitude: 80.27}
+  - {name: "Bengaluru",          region: South,   latitude: 12.97, longitude: 77.59}
+  - {name: "Thiruvananthapuram", region: South,   latitude: 8.52,  longitude: 76.94}
+  - {name: "Kolkata",            region: East,    latitude: 22.57, longitude: 88.36}
+  - {name: "Bhubaneswar",        region: East,    latitude: 20.30, longitude: 85.82}
+  - {name: "Guwahati",           region: East,    latitude: 26.14, longitude: 91.74}
+  - {name: "Mumbai",             region: West,    latitude: 19.08, longitude: 72.88}
+  - {name: "Ahmedabad",          region: West,    latitude: 23.02, longitude: 72.57}
+  - {name: "Jaisalmer",          region: West,    latitude: 26.92, longitude: 70.91}
+  - {name: "Bhopal",             region: Central, latitude: 23.26, longitude: 77.41}
+  - {name: "Nagpur",             region: Central, latitude: 21.15, longitude: 79.09}
+  - {name: "Raipur",             region: Central, latitude: 21.25, longitude: 81.63}
+
+preprocessing:
+  min_valid_hours: 22           # hours needed to build a daily mean (rain total needs all 24)
+
+clustering:
+  random_state: 42
+  k_range: [2, 3, 4, 5, 6, 7, 8]
+  min_clusters: 3               # at least 3 situation types are needed to be useful
+  min_cluster_share: 0.03
+  max_noise_share: 0.15
+  min_stability: 0.60
+  stability_repeats: 20
+  stability_fraction: 0.80
+  agglomerative_sample: 6000
+  metric_sample: 5000
+  correlation_drop: 0.95
+
+evaluation:
+  block_days: 7                 # weekly blocks respect day-to-day dependence
+  permutations: 1000
+  bootstrap: 1000
+  rain_threshold_mm: 2.5        # IMD "rainy day"
+  heavy_rain_threshold_mm: 64.5 # IMD "heavy rain"
+
+blending:
+  powers: [1, 2, 4]
+  shrinkage_days: [0, 15, 30, 60, 120]
