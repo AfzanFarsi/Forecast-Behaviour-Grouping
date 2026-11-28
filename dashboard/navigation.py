@@ -45,9 +45,6 @@ def _page(label, view_name, icon, address):
 
 def run() -> None:
     # st.logo(str(ASSETS / "logo.svg"), size="large", icon_image=str(ASSETS / "icon.svg"))
-    # Logo disabled temporarily to avoid image loading error
     pages = {section: [_page(*item) for item in items] for section, items in MENU.items()}
     chosen = st.navigation(pages, position="sidebar", expanded=True)
-    st.sidebar.caption("Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). "
-                       "Reference: ERA5 reanalysis. Historical study, not a live forecast.")
     chosen.run()

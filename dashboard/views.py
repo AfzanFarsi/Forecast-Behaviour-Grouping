@@ -5,13 +5,16 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 
-from dashboard import data
+from dashboard import data, india_map
 from src import config
 from src.reporting import content
 from src.utils import SCALAR_VARIABLES, VARIABLE_INFO
 
 COLOURS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#8C6D1F", "#555555"]
+# bright dot colours that stand out on satellite imagery
+MAP_COLOURS = ["#3DA5FF", "#FF9F1C", "#2EE6A6", "#FF5DA2", "#FFE45E"]
 MODEL_COLOURS = {"ECMWF": "#0072B2", "GFS": "#E69F00", "ICON": "#009E73", "Equal-weight blend": "#999999",
                  "Global blend": "#555555", "Adaptive blend": "#CC79A7", "ERA5 reference": "#000000"}
 
@@ -84,16 +87,11 @@ def overview():
     row[2].metric("Period", f"{summary['first_date'][:7]} to {summary['last_date'][:7]}")
     left, right = st.columns([1, 1])
     with left:
+        st.markdown("**Study locations on satellite map**")
         locations = pd.DataFrame(config.load_config()["locations"])
         locations = locations[locations["name"].isin(data.processed("forecasts")["location"].unique())]
-        # a plain latitude/longitude plot: works offline and draws no political boundaries
-        figure = px.scatter(locations, x="longitude", y="latitude", color="region", text="name",
-                            color_discrete_sequence=COLOURS, title="Study locations (latitude and longitude)")
-        figure.update_traces(marker_size=11, textposition="top center", textfont_size=10)
-        figure.update_xaxes(range=[66, 97], title="Longitude (°E)")
-        figure.update_yaxes(range=[6, 37], title="Latitude (°N)", scaleanchor="x", scaleratio=1.07)
-        figure.update_layout(height=520)
-        chart(figure)
+        colours = dict(zip(["North", "South", "East", "West", "Central"], MAP_COLOURS))
+        components.html(india_map.build_html(locations.to_dict("records"), colours, 520), height=525)
     with right:
         st.markdown("**Dataset summary**")
         show(pd.DataFrame({"Item": ["Hourly rows processed", "Distinct dates", "Incomplete cases dropped",
@@ -401,8 +399,4 @@ def about():
     st.markdown("### Dataset sources")
     st.markdown("- [Open-Meteo Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api) (forecasts)\n"
                 "- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) "
-                "(ERA5 reanalysis reference)\n- [Licence: CC BY 4.0](https://open-meteo.com/en/licence)")
-    st.markdown("### Limitations")
-    st.markdown("\n".join(f"- {text}" for text in content.LIMITATIONS))
-    st.markdown("### Student and project information")
-    st.table(pd.DataFrame(content.STUDENT, columns=["Item", "Detail"]).set_index("Item"))
+                "(ERA5 Reanalysis data)\n- [Licence: CC BY 4.0](https://open-meteo.com/en/licence)")

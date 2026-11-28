@@ -1,0 +1,4 @@
+india_states.geojson : simplified from "States/Admin2" of the DataMeet India community maps,
+                       https://github.com/datameet/maps  (CC BY 4.0). Simplified for display.
+leaflet.js/.css      : Leaflet 1.9.4, BSD-2-Clause (see LEAFLET_LICENSE.txt).
+Satellite imagery    : Esri World Imagery tiles, loaded from the internet when the map is shown.

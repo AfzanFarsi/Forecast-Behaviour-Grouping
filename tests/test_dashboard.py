@@ -48,3 +48,18 @@ def test_empty_project_shows_instructions(tmp_path, monkeypatch):
     app = AppTest.from_file(APP, default_timeout=90).run()
     assert not app.exception
     assert "not been generated" in app.warning[0].value
+
+
+
+def test_india_map_has_every_state_and_territory():
+    import json
+
+    from dashboard import india_map
+
+    states = json.loads((india_map.ASSETS / "india_states.geojson").read_text(encoding="utf-8"))
+    names = [f["properties"]["name"] for f in states["features"]]
+    assert len(set(names)) == 36 and "Ladakh" in names and "Telangana" in names
+    html = india_map.build_html([{"name": "Mumbai", "region": "West", "latitude": 19.1, "longitude": 72.9}],
+                                {"West": "#000000"})
+    assert all(name in html for name in names)
+    assert "__STATES__" not in html and "__JS__" not in html

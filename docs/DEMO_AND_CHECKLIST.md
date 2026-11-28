@@ -2,7 +2,7 @@
 
 ## 8-10 minute demonstration
 1. **Problem (1 min):** fixed weights ignore changing model skill.
-2. **Overview page (1 min):** data, models, locations, ERA5 is a reanalysis.
+2. **Overview page (1 min):** satellite map, data, models, locations, ERA5 is a reanalysis.
 3. **Clusters (2 min):** distribution, PCA, one situation's weather, region and season shares.
 4. **Evaluation (2 min):** four algorithms, selection rule, silhouette, skill separation, stability.
 5. **Model performance (1 min):** heatmap; point to one clear winner and one unclear case.
@@ -21,7 +21,7 @@ Wake the online app beforehand and keep the local version ready as a backup.
 - [ ] `reports/tables/evaluation_summary.csv` read and understood
 - [ ] Missing-value and dropped-case counts reviewed
 - [ ] Cluster names make physical sense when compared with `cluster_profiles.csv`
-- [ ] Dashboard: all 8 pages open; no synthetic-data banner
+- [ ] Dashboard: all 8 menu pages open; no synthetic-data banner
 - [ ] Screenshots captured; report and slides rebuilt
 - [ ] Report read from start to end and edited in your own words where required
 - [ ] Table of contents added in Word if required (References → Table of Contents)
